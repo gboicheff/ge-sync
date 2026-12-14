@@ -1,0 +1,33 @@
+plugins { id 'java' }
+group = 'gesync'
+
+repositories {
+    maven { url = 'https://repo.runelite.net'; content { includeGroupByRegex('net[.]runelite.*') } }
+    mavenCentral()
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    compileOnly 'net.runelite:client:latest.release'
+    testImplementation 'net.runelite:client:latest.release'
+    testImplementation 'net.runelite:jshell:latest.release'
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+tasks.register('run', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'gesync.DevLauncher'
+    jvmArgs '-ea', '--add-opens=java.base/java.net=ALL-UNNAMED', '--add-opens=java.base/java.io=ALL-UNNAMED'
+    if (System.getProperty('os.name').startsWith('Mac')) jvmArgs '--add-opens=java.desktop/com.apple.eawt=ALL-UNNAMED'
+    args '--developer-mode'
+}
+
+// Generate synthetic protocol samples without starting the developer client.
+tasks.register('fixture', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'gesync.Fixture'
+}
+
+// Synthetic Swing form tests never open a window.
+test { systemProperty 'java.awt.headless', 'true' }

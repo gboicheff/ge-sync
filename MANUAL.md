@@ -1,0 +1,16 @@
+# Player-only acceptance check
+
+Use the developer client yourself, a private profile and the loopback receiver. Do not automate client launch, login or play. Use ordinary activity and offers you would make anyway. Save redacted observations and note RuneLite version, OS and date. Skip unavailable worlds and record them as unverified.
+
+- [ ] Confirm the local storage warning when connecting a receiver. After restarting, check that only the paired character and profile resume. Switch profile, return and disconnect. Verify another restart stays disconnected. Keep all settings files private.
+- [ ] Start disconnected. Verify no trade files or requests. Check the automatically detected character. Cancel a connection confirmation and verify the plugin stays idle.
+- [ ] Start the local receiver, copy its connection code, paste into the sidebar, verify the confirmation shows the intended receiver and character, enable syncing and wait for Synced. Compare each occupied slot, side, listed price, quantity, cumulative GP and time against the GE and your independently generated export. Confirm empty slots and note any unavailable slots. A completed offer on the initial snapshot should not count as a new trade. Wait through one idle heartbeat.
+- [ ] Observe a buy and a sale, including partial fills at different prices if available. Compare GP before and after collection, including actual tax. Check that progress is cumulative, the terminal is counted once and collection clears the slot. Check cancellation at zero and after a fill. Repeat an identical order in the same slot and check the count.
+- [ ] Hop and relog with an unchanged offer. Verify no duplicate. When an open offer completes offline, check the inferred marker on return. Never expect an unseen collected trade to appear. If available, verify Hardcore stays separate and unsupported worlds stay idle.
+- [ ] With the same receiver running, temporarily suspend its process or use a test receiver that returns 503. Verify retry status, then manually restart the client and restore the same receiver and key. Check ordered catch-up, last success and no duplicates. Stopping the demo permanently changes its key. Test a wrong key separately and confirm the pause and recovery.
+- [ ] Log out and switch to another character without editing settings. Confirm Idle, no new data and no queued sends. Return to the selected character. Check that the original character resumes, a stale open confirmation cannot authorize another character and reusing a key on a second character is refused. Pair a second test receiver independently. Disconnect one and verify the other remains linked. Use separate keys and profiles for simultaneous writers.
+- [ ] Disable the plugin. Check no further writes or traffic. Re-enable and confirm one sidebar button, fresh baseline and no duplicate listeners. Record any missed observations, stuck retries or UI problems before release.
+
+## Screenshots for the README and review
+
+Capture the sidebar while disconnected, a synced dashboard with partial progress, and one retry or paused state. Crop out game login details and chat. Redact display names, addresses, all keys, paths, identifiers and sensitive trades. Prefer synthetic dashboard data. Never publish raw packets or configuration.

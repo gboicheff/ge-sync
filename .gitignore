@@ -1,0 +1,13 @@
+.gradle/
+build/
+dist/
+.idea/
+*.iml
+.DS_Store
+.env*
+*.jsonl
+connection-*.txt
+connection-*.tmp
+pending.json
+pending.tmp
+*.log
